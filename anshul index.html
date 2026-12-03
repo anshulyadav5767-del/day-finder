@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Day Finder</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #111827;
+      color: #f9fafb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .box {
+      background: #1f2937;
+      padding: 24px;
+      border-radius: 12px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background: #22c55e;
+      color: #052e16;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #ans {
+      margin-top: 18px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #4ade80;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>What Day Was It?</h2>
+    <input type="date" id="dob" />
+    <button onclick="showDay()">Find Day</button>
+    <div id="ans"></div>
+  </div>
+
+  <script>
+    function showDay() {
+      const value = document.getElementById("dob").value;
+      if (!value) {
+        document.getElementById("ans").textContent = "Please select a date first!";
+        return;
+      }
+
+      // Split "2007-09-06" into numbers and create a Date object
+      const [y, m, d] = value.split("-").map(Number);
+      const dateObj = new Date(y, m - 1, d);
+
+      // Get the full weekday name (e.g., Thursday)
+      const dayName = dateObj.toLocaleDateString("en-US", { weekday: "long" });
+
+      document.getElementById("ans").textContent = "Day: " + dayName;
+    }
+  </script>
+</body>
+</html>>
